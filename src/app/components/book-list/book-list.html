@@ -1,0 +1,71 @@
+<div class="container">
+
+    <div class="top-bar">
+
+        <h2>Library Books</h2>
+
+        <button routerLink="/add-book">
+            Add Book
+        </button>
+
+    </div>
+
+    <table class="book-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+    <tr *ngFor="let book of books">
+
+        <td>{{book.title}}</td>
+
+        <td>{{book.author}}</td>
+
+        <td>{{book.category}}</td>
+
+        <td>₹{{book.price}}</td>
+
+        <td>
+
+            <span
+            [ngClass]="book.isAvailable ? 'available':'not-available'">
+
+            {{book.isAvailable ? 'Available':'Unavailable'}}
+
+            </span>
+
+        </td>
+
+        <td>
+
+            <button class="edit-btn" (click)="editBook(book)">
+                Edit
+            </button>
+
+            <button class="delete-btn" (click)="deleteBook(book)">
+                Delete
+            </button>
+
+        </td>
+
+    </tr>
+
+</tbody>
+
+    </table>
+
+</div>
