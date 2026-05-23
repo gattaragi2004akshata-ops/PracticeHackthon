@@ -1,0 +1,128 @@
+<div class="header">
+
+<h1>Hotel Booking Payment System</h1>
+
+<p>Secure Payment Portal</p>
+
+</div>
+
+
+<div class="container">
+
+<h2>Payment Details</h2>
+
+<input
+type="number"
+placeholder="Booking ID"
+[(ngModel)]="payment.bookingID">
+
+<br><br>
+
+<input
+type="text"
+placeholder="Customer Name"
+[(ngModel)]="payment.customerName">
+
+<br><br>
+
+<input
+type="number"
+placeholder="Amount"
+[(ngModel)]="payment.amount">
+
+<br><br>
+
+<select
+[(ngModel)]="payment.paymentMethod">
+
+<option value="">
+Select Payment Method
+</option>
+
+<option value="UPI">
+UPI
+</option>
+
+<option value="Card">
+Card
+</option>
+
+<option value="QR">
+QR
+</option>
+
+</select>
+
+<br><br>
+
+
+<div *ngIf="payment.paymentMethod=='UPI'">
+
+<input
+type="text"
+placeholder="Enter UPI ID"
+[(ngModel)]="payment.upiId">
+
+</div>
+
+
+<div *ngIf="payment.paymentMethod=='Card'">
+
+<input
+type="text"
+placeholder="Card Number"
+[(ngModel)]="payment.cardNumber">
+
+<br><br>
+
+<input
+type="text"
+placeholder="Expiry MM/YY"
+[(ngModel)]="payment.expiry">
+
+<br><br>
+
+<input
+type="password"
+placeholder="CVV"
+[(ngModel)]="payment.cvv">
+
+</div>
+
+
+<div *ngIf="payment.paymentMethod=='QR'">
+
+<h3>Scan QR To Pay</h3>
+
+<img
+src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=HotelPayment"
+width="200">
+
+</div>
+
+<br><br>
+
+<button
+(click)="submitPayment()">
+
+Pay Now
+
+</button>
+
+<br><br>
+
+<button
+(click)="goToRefund()">
+
+Refund Page
+
+</button>
+
+</div>
+
+
+<div class="footer">
+
+Hotel Booking System © 2026
+
+</div>

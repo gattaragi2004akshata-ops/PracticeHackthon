@@ -1,3 +1,18 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { PaymentComponent } from './payment/payment';
+import { RefundComponent } from './refund/refund';
+
+export const routes: Routes = [
+
+{
+path:'',
+component:PaymentComponent
+},
+
+{
+path:'refund',
+component:RefundComponent
+}
+
+];
